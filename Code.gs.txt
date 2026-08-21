@@ -1,0 +1,55 @@
+﻿// ============================================================
+// NÈKÔ NAILROOM — Nhận lịch hẹn từ website và ghi vào Google Sheet
+// Cách dùng:
+//  1. Tạo Google Sheet mới (hoặc dùng sheet có sẵn)
+//  2. Vào menu: Tiện ích mở rộng (Extensions) > Apps Script
+//  3. Xóa code cũ, dán toàn bộ file này vào, bấm Lưu
+//  4. Chọn hàm doPost > chạy lần đầu để cấp quyền (không cần thiết, cứ triển khai)
+//  5. Bấm "Deploy" > "New deployment" > chọn type "Web app"
+//     - Execute as: Me
+//     - Who has access: Anyone (quan trọng!)
+//  6. Copy URL Web App dạng .../exec  -> dán vào SHEET_URL trong file index.html
+// ============================================================
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName("Lịch hẹn");
+    if (!sheet) {
+      sheet = ss.insertSheet("Lịch hẹn");
+      sheet.appendRow([
+        "Thời gian đặt", "Tên khách", "SĐT", "Ngày hẹn", "Giờ hẹn",
+        "Dịch vụ", "Tạm tính", "KTV", "Ghi chú"
+      ]);
+      sheet.getRange(1, 1, 1, 9).setFontWeight("bold");
+      sheet.setFrozenRows(1);
+    }
+
+    sheet.appendRow([
+      new Date(),
+      data.name || "",
+      data.phone || "",
+      data.date || "",
+      data.time || "",
+      data.services || "",
+      data.total || "",
+      data.ktv || "",
+      data.note || ""
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Kiểm tra nhanh: mở URL web app trên trình duyệt thấy OK là được
+function doGet() {
+  return ContentService.createTextOutput("NÈKÔ NAILROOM booking API OK");
+}

@@ -1,0 +1,42 @@
+HƯỚNG DẪN ĐƯA WEBSITE NÈKÔ NAILROOM LÊN MẠNG (2 cách — đều miễn phí)
+====================================================================
+
+CÁCH 1: Netlify Drop (nhanh nhất, không cần tài khoản ban đầu)
+--------------------------------------------------------------
+1. Mở trình duyệt: https://app.netlify.com/drop
+2. Kéo thả THƯ MỤC "web" (chứa index.html) vào khung đó
+3. Xong! Netlify tạo ngay link công khai, ví dụ: https://abc-xyz.netlify.app
+4. Gửi link này cho khách là truy cập được.
+   (Muốn tên đẹp: đăng ký Netlify miễn phí rồi vào Site settings > Change site name)
+
+CÁCH 2: GitHub Pages (tên miền ổn định lâu dài)
+-----------------------------------------------
+1. Tạo tài khoản GitHub miễn phí: https://github.com
+2. Tạo repository mới tên "nailroom", upload toàn bộ file trong thư mục web
+3. Vào Settings > Pages > Source: chọn branch main, thư mục / (root) > Save
+4. Link có dạng: https://<tên-user>.github.io/nailroom/
+
+SAU KHI CÓ LINK — TỰ ĐỘNG LƯU LỊCH HẸN VÀO GOOGLE SHEET (khuyến khích)
+---------------------------------------------------------------------
+Mục đích: khách đặt lịch trên web -> lịch hẹn tự ghi vào bảng Google Sheet,
+tiệm mở sheet ra là thấy ngay, không cần khách gửi Zalo.
+
+1. Tạo Google Sheet mới: https://sheets.new
+2. Vào menu: Tiện ích mở rộng (Extensions) > Apps Script
+3. Xóa code cũ, dán toàn bộ nội dung file "Code.gs" vào, bấm Lưu
+4. Bấm Deploy > New deployment > chọn loại "Web app"
+   - Execute as: Me
+   - Who has access: Anyone  (QUAN TRỌNG: phải chọn Anyone)
+   - Bấm Deploy, copy URL dạng: https://script.google.com/macros/s/.../exec
+5. Mở file index.html bằng Notepad/编辑器, tìm dòng:
+   const SHEET_URL = "";
+   dán URL vào giữa 2 dấu nháy: const SHEET_URL = "https://script.google.com/.../exec";
+   lưu lại, upload lại file lên Netlify/GitHub (thay file cũ).
+
+XONG! Giờ khách đặt lịch là tự động hiện trong Google Sheet (sheet "Lịch hẹn").
+
+LƯU Ý SỬA THÔNG TIN (trong index.html, khối đầu phần <script>):
+- PHONE / PHONE_LINK: số điện thoại + link Zalo
+- IG, ADDRESS: Instagram, địa chỉ
+- GROUPS: danh sách dịch vụ & giá (thêm/bớt/sửa thoải mái)
+- Giờ mở cửa: vòng lặp fillTime() (9-20 giờ, mỗi 30 phút)
